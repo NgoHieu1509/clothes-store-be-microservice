@@ -1,0 +1,157 @@
+services:
+  api-gateway:
+    # container_name: api-gateway
+    build:
+      context: ./gateway
+    ports:
+      - "5000:5000"
+      # - "9220:9220"
+    depends_on:
+      - chat-service
+      - auth-service
+      - user-service
+      - product-service
+      - category-service
+      - order-service
+      - admin-service
+      - upload-service
+    networks:
+      - app-network
+    # volumes:
+    #   - ./api-gateway:/usr/src/app
+    #   - /usr/src/app/node_modules
+    environment:
+      CHAT_SERVICE_URL: http://chat-service:5001
+      AUTH_SERVICE_URL: http://auth-service:5002
+      USER_SERVICE_URL: http://user-service:5003
+      PRODUCT_SERVICE_URL: http://product-service:5004
+      CATEGORY_SERVICE_URL: http://category-service:5005
+      ORDER_SERVICE_URL: http://order-service:5006
+      ADMIN_SERVICE_URL: http://admin-service:5007
+      UPLOAD_SERVICE_URL: http://upload-service:5008
+    # command: npm run dev
+    # command: node --inspect=0.0.0.0:9229 -r ts-node/register src/index.ts
+
+  chat-service:
+    # container_name: chat-service
+    build:
+      context: ./chat-service
+    ports:
+      - "5001:5001"
+      - "9221:9221"
+    networks:
+      - app-network
+    # volumes:
+    #   - ./chat-service:/usr/src/app
+    #   - /usr/src/app/node_modules
+
+  auth-service:
+    # container_name: auth-service
+    build:
+      context: ./auth-service
+    ports:
+      - "5002:5002"
+      - "9222:9222"
+    networks:
+      - app-network
+    # volumes:
+    #   - ./auth-service:/usr/src/app
+    #   - /usr/src/app/node_modules
+
+  user-service:
+    # container_name: user-service
+    build:
+      context: ./user-service
+    ports:
+      - "5003:5003"
+      - "9223:9223"
+    networks:
+      - app-network
+    # volumes:
+    #   - ./user-service:/usr/src/app
+    #   - /usr/src/app/node_modules
+
+  product-service:
+    # container_name: product-service
+    build:
+      context: ./product-service
+    ports:
+      - "5004:5004"
+      - "9224:9224"
+    networks:
+      - app-network
+    # volumes:
+    #   - ./product-service:/usr/src/app
+    #   - /usr/src/app/node_modules
+
+  category-service:
+    # container_name: category-service
+    build:
+      context: ./category-service
+    ports:
+      - "5005:5005"
+      - "9225:9225"
+    networks:
+      - app-network
+    # volumes:
+    #   - ./category-service:/usr/src/app
+    #   - /usr/src/app/node_modules
+
+  order-service:
+    # container_name: order-service
+    build:
+      context: ./order-service
+    ports:
+      - "5006:5006"
+      - "9226:9226"
+    networks:
+      - app-network
+    # volumes:
+    #   - ./order-service:/usr/src/app
+    #   - /usr/src/app/node_modules
+
+  admin-service:
+    # container_name: admin-service
+    build:
+      context: ./admin-service
+    ports:
+      - "5007:5007"
+      - "9227:9227"
+    networks:
+      - app-network
+    # volumes:
+    #   - ./admin-service:/usr/src/app
+    #   - /usr/src/app/node_modules
+
+  upload-service:
+    # container_name: upload-service
+    build:
+      context: ./upload-service
+    ports:
+      - "5008:5008"
+      - "9228:9228"
+    networks:
+      - app-network
+    volumes:
+      - ./upload-service/public/upload:/usr/src/app/public/upload
+      # - ./upload-service:/usr/src/app
+      # - /usr/src/app/node_modules
+
+networks:
+  app-network:
+    driver: bridge
+# docker compose up
+# docker compose up -d
+# docker compose up --build
+# docker compose down
+# docker compose build
+
+
+# docker compose build admin-service
+# docker compose build auth-service
+# docker compose build category-service
+# docker compose build chat-service
+# docker compose build gateway order-service
+# docker compose build product-service
+# docker compose build upload-service
+# docker compose build user-service
